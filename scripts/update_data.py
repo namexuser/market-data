@@ -45,6 +45,21 @@ SPEC = {
   'ps':   ((0.3, 10), gf(4238, 'sp-500-price-to-sales') + mp('s-p-500-price-to-sales')),
 }
 
+def wayback(src):
+    """Asks the Internet Archive to capture the page now (its own servers are not blocked), then reads the newest capture."""
+    import time
+    for variant in (src, src + '/'):
+        try: get('https://web.archive.org/save/' + variant); time.sleep(6); break
+        except Exception: time.sleep(3)
+    last = 'no archived copy'
+    for variant in (src, src + '/', src.replace('www.', '')):
+        try:
+            av = json.loads(get('https://archive.org/wayback/available?timestamp=' + TODAY.replace('-', '') + '&url=' + variant))
+            snap = (av.get('archived_snapshots') or {}).get('closest')
+            if snap: return get(snap['url']), snap['timestamp']
+        except Exception as e: last = str(e)
+    raise ValueError(last)
+
 def spx_close():
     rows = get('https://cdn.cboe.com/api/global/us_indices/daily_prices/SPX_History.csv').strip().split('\n')
     head = rows[0].upper().split(','); ci = head.index('CLOSE') if 'CLOSE' in head else 1
@@ -85,11 +100,8 @@ for k, ((lo, hi), chain) in SPEC.items():
     for url, parse, src in chain:
         try:
             if url.startswith('wayback:'):
-                src_url = url[8:]
-                av = json.loads(get('https://archive.org/wayback/available?url=' + src_url))
-                snap = (av.get('archived_snapshots') or {}).get('closest')
-                if not snap: raise ValueError('no archived copy')
-                o = parse(get(snap['url'])); ts = snap['timestamp']; o['asOf'] = f'{ts[:4]}-{ts[4:6]}-{ts[6:8]}'; url = src_url
+                src_url = url[8:]; html, ts = wayback(src_url)
+                o = parse(html); o['asOf'] = f'{ts[:4]}-{ts[4:6]}-{ts[6:8]}'; url = src_url
             else:
                 o = parse(get(url))
             assert lo <= o['v'] <= hi, 'value out of range'
