@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T21:50:19.319067+00:00",
+ "generated": "2026-12-16T22:25:45.413809+00:00",
  "items": {
   "pe": {
    "v": 23.55,
@@ -60,18 +60,23 @@
  "errors": [
   "pe: S&P Dow Jones Indices data via GuruFocus: HTTP Error 403: Forbidden",
   "pe: S&P Dow Jones Indices data via GuruFocus: HTTP Error 403: Forbidden",
+  "pe: multpl.com (live, via ScraperAPI): HTTP Error 500: Internal Server Error",
   "pe: multpl.com: <urlopen error [Errno 111] Connection refused>",
   "cape: S&P Dow Jones Indices data via GuruFocus: HTTP Error 403: Forbidden",
   "cape: S&P Dow Jones Indices data via GuruFocus: HTTP Error 403: Forbidden",
+  "cape: multpl.com (live, via ScraperAPI): HTTP Error 500: Internal Server Error",
   "cape: multpl.com: <urlopen error [Errno 111] Connection refused>",
   "dy: S&P Dow Jones Indices data via GuruFocus: HTTP Error 403: Forbidden",
   "dy: S&P Dow Jones Indices data via GuruFocus: HTTP Error 403: Forbidden",
+  "dy: multpl.com (live, via ScraperAPI): HTTP Error 500: Internal Server Error",
   "dy: multpl.com: <urlopen error [Errno 111] Connection refused>",
   "pb: S&P Dow Jones Indices data via GuruFocus: HTTP Error 403: Forbidden",
   "pb: S&P Dow Jones Indices data via GuruFocus: HTTP Error 403: Forbidden",
+  "pb: multpl.com (live, via ScraperAPI): HTTP Error 500: Internal Server Error",
   "pb: multpl.com: <urlopen error [Errno 111] Connection refused>",
   "ps: S&P Dow Jones Indices data via GuruFocus: HTTP Error 403: Forbidden",
   "ps: S&P Dow Jones Indices data via GuruFocus: HTTP Error 403: Forbidden",
+  "ps: multpl.com (live, via ScraperAPI): HTTP Error 500: Internal Server Error",
   "ps: multpl.com: <urlopen error [Errno 111] Connection refused>"
  ]
 }
