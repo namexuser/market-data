@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T21:39:12.030622+00:00",
+ "generated": "2026-12-16T21:50:19.319067+00:00",
  "items": {
   "pe": {
    "v": 23.55,
@@ -10,6 +10,17 @@
    "minW": "Dec 1917",
    "max": 123.73,
    "maxW": "May 2009",
+   "src": "multpl.com (latest archived copy, Internet Archive)"
+  },
+  "cape": {
+   "v": 36.44,
+   "asOf": "2026-11-21",
+   "mean": 17.45,
+   "median": 16.14,
+   "min": 4.78,
+   "minW": "Dec 1920",
+   "max": 44.19,
+   "maxW": "Dec 1999",
    "src": "multpl.com (latest archived copy, Internet Archive)"
   },
   "dy": {
@@ -53,7 +64,6 @@
   "cape: S&P Dow Jones Indices data via GuruFocus: HTTP Error 403: Forbidden",
   "cape: S&P Dow Jones Indices data via GuruFocus: HTTP Error 403: Forbidden",
   "cape: multpl.com: <urlopen error [Errno 111] Connection refused>",
-  "cape: multpl.com (latest archived copy, Internet Archive): no archived copy",
   "dy: S&P Dow Jones Indices data via GuruFocus: HTTP Error 403: Forbidden",
   "dy: S&P Dow Jones Indices data via GuruFocus: HTTP Error 403: Forbidden",
   "dy: multpl.com: <urlopen error [Errno 111] Connection refused>",
