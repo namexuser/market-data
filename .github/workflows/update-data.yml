@@ -21,5 +21,6 @@ jobs:
         run: |
           git config user.name "market-data-bot"
           git config user.email "market-data-bot@users.noreply.github.com"
-          git add data.json sp_file_preview.txt
+          git add data.json || true
+          git add sp_file_preview.txt || true
           git diff --staged --quiet || (git commit -m "Update market data $(date -u +%F)" && git push)
