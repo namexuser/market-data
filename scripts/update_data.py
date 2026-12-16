@@ -1,7 +1,7 @@
 """Fetches the five S&P 500 valuation readings and writes data.json (same format the guide reads).
 Order for each reading: GuruFocus, then multpl.com. Backup for P/E, price/book, price/sales and
 dividend yield: computed from S&P Dow Jones Indices' official earnings file and the Cboe S&P 500 close."""
-import json, re, io, sys, datetime, urllib.request
+import json, re, io, os, sys, datetime, urllib.request
 
 UA = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36',
       'Accept': 'text/html,application/xhtml+xml,application/xml,text/csv,*/*;q=0.8', 'Accept-Language': 'en-US,en;q=0.9'}
@@ -36,7 +36,7 @@ def parse_guru(html):
     return o
 
 def gf(i, slug): return [(f'https://{h}/economic_indicators/{i}/{slug}', parse_guru, 'S&P Dow Jones Indices data via GuruFocus') for h in ('www.gurufocus.com', 'm.gurufocus.com')]
-def mp(p): return [(f'https://www.multpl.com/{p}', parse_multpl, 'multpl.com')]
+def mp(p): return [(f'https://www.multpl.com/{p}', parse_multpl, 'multpl.com'), (f'wayback:https://www.multpl.com/{p}', parse_multpl, 'multpl.com (latest archived copy, Internet Archive)')]
 SPEC = {
   'pe':   ((3, 200),  gf(57, 'pe-ratio-ttm-for-the-sp-500') + mp('s-p-500-pe-ratio')),
   'cape': ((5, 80),   gf(56, 'shiller-pe-ratio-for-the-sp-500') + mp('shiller-pe')),
@@ -57,6 +57,7 @@ def sp_official():
     """Best-effort backup. Downloads S&P DJI's earnings workbook and prints the column headers it finds so
     the matching words below can be adjusted after the first run if S&P renamed anything."""
     import openpyxl
+    UA.update({'Referer': 'https://www.spglobal.com/spdji/en/indices/equity/sp-500/', 'Accept': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,*/*'})
     raw = get('https://www.spglobal.com/spdji/en/documents/additional-material/sp-500-eps-est.xlsx', binary=True)
     wb = openpyxl.load_workbook(io.BytesIO(raw), data_only=True)
     price, pdate = spx_close(); out = {}
@@ -83,7 +84,15 @@ items, errs = {}, []
 for k, ((lo, hi), chain) in SPEC.items():
     for url, parse, src in chain:
         try:
-            o = parse(get(url)); assert lo <= o['v'] <= hi, 'value out of range'
+            if url.startswith('wayback:'):
+                src_url = url[8:]
+                av = json.loads(get('https://archive.org/wayback/available?url=' + src_url))
+                snap = (av.get('archived_snapshots') or {}).get('closest')
+                if not snap: raise ValueError('no archived copy')
+                o = parse(get(snap['url'])); ts = snap['timestamp']; o['asOf'] = f'{ts[:4]}-{ts[4:6]}-{ts[6:8]}'; url = src_url
+            else:
+                o = parse(get(url))
+            assert lo <= o['v'] <= hi, 'value out of range'
             o['src'] = src
             if 'multpl' not in src: o['url'] = url
             items[k] = o; break
@@ -95,5 +104,10 @@ if missing:
             if k in missing: items[k] = v
     except Exception as e: errs.append('S&P official file: ' + str(e))
 print(json.dumps({'ok': sorted(items), 'errors': errs}, indent=1))
-json.dump({'generated': datetime.datetime.utcnow().isoformat() + 'Z', 'items': items, 'errors': errs}, open('data.json', 'w'), indent=1)
-if not items: sys.exit(1)
+if items or not os.path.exists('data.json'):
+    json.dump({'generated': datetime.datetime.now(datetime.timezone.utc).isoformat(), 'items': items, 'errors': errs}, open('data.json', 'w'), indent=1)
+print('Reachability check from this server (for troubleshooting):')
+for u in ('https://web.archive.org/', 'https://archive.org/wayback/available?url=multpl.com/shiller-pe', 'http://www.econ.yale.edu/~shiller/data/ie_data.xls', 'https://www.ssga.com/us/en/intermediary/etfs/spdr-sp-500-etf-trust-spy', 'https://www.ishares.com/us/products/239726/ishares-core-sp-500-etf'):
+    try:
+        with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=25) as r: print(' ', r.status, u)
+    except Exception as e: print(' ', str(e)[:60], u)
