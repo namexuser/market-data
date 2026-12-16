@@ -20,8 +20,12 @@ def get_any(url, referer=None):
     except Exception as e:
         if not SKEY: raise
         errs.append(f'direct download failed ({e}); retrying through ScraperAPI: {url}')
-        u = 'https://api.scraperapi.com/?api_key=' + SKEY + '&url=' + urllib.parse.quote(url, safe='')
-        with urllib.request.urlopen(urllib.request.Request(u), timeout=120) as r: return r.read()
+        for extra in ('', '&premium=true'):   # premium addresses cost 10 credits but pass stricter blocks
+            try:
+                u = 'https://api.scraperapi.com/?api_key=' + SKEY + '&url=' + urllib.parse.quote(url, safe='') + extra
+                with urllib.request.urlopen(urllib.request.Request(u), timeout=150) as r: return r.read()
+            except Exception as e2: errs.append(f'ScraperAPI{" premium" if extra else ""} failed: {e2}')
+        raise ValueError('all download routes failed')
 
 def spx_close():
     rows = get('https://cdn.cboe.com/api/global/us_indices/daily_prices/SPX_History.csv').decode().strip().split('\n')
@@ -69,25 +73,33 @@ def shiller():
     raw = get_any('http://www.econ.yale.edu/~shiller/data/ie_data.xls')
     ws = xlrd.open_workbook(file_contents=raw).sheet_by_name('Data')
     hdr = next(i for i in range(0, 20) if any(str(c).strip().upper() == 'CAPE' for c in ws.row_values(i)))
-    j = [str(c).strip().upper() for c in ws.row_values(hdr)].index('CAPE')
-    for i in range(ws.nrows - 1, hdr, -1):
-        v, d = ws.cell_value(i, j), ws.cell_value(i, 0)
-        if isinstance(v, float) and v > 0 and isinstance(d, float):
-            y, m = int(d), int(round((d - int(d)) * 100)) or 10
-            return round(v, 2), f'{y}-{m:02d}-01'
-    raise ValueError('no CAPE rows')
+    names = [str(c).strip().upper() for c in ws.row_values(hdr)]; j, je, jd = names.index('CAPE'), names.index('E'), names.index('D')
+    def last(col):
+        for i in range(ws.nrows - 1, hdr, -1):
+            v, d = ws.cell_value(i, col), ws.cell_value(i, 0)
+            if isinstance(v, float) and v > 0 and isinstance(d, float):
+                return v, f'{int(d)}-{int(round((d - int(d)) * 100)) or 10:02d}-01'
+        raise ValueError('no rows')
+    return last(j), last(je), last(jd)
 
+SH = 'http://www.econ.yale.edu/~shiller/data.htm'
+try: price, pdate = spx_close()
+except Exception as e: price = None; errs.append('S&P 500 close: ' + str(e))
 try:
-    price, pdate = spx_close()
-    for k, v in sp_official(price, pdate).items():
-        items[k] = {'v': v, 'asOf': pdate, 'src': 'Computed: S&P 500 close (Cboe) and official S&P Dow Jones Indices per-share data',
-                    'url': 'https://www.spglobal.com/spdji/en/indices/equity/sp-500/#data'}
+    (cv, cd), (ev, _), (dv, _) = shiller()
+    items['cape'] = {'v': round(cv, 2), 'asOf': cd, 'src': 'Robert Shiller, Yale (monthly series)', 'url': SH}
+    if price:   # Shiller's E and D are S&P 500 as-reported earnings and dividends (index points per year)
+        items['pe'] = {'v': round(price / ev, 2), 'asOf': pdate, 'src': 'S&P 500 close (Cboe) / as-reported earnings (S&P data via Shiller)', 'url': SH}
+        items['dy'] = {'v': round(dv / price * 100, 2), 'asOf': pdate, 'src': 'Dividends (S&P data via Shiller) / S&P 500 close (Cboe)', 'url': SH}
+except Exception as e: errs.append('Shiller series: ' + str(e))
+try:
+    if price:   # the official S&P file, when reachable, replaces P/E and dividend yield and adds price/book and price/sales
+        for k, v in sp_official(price, pdate).items():
+            items[k] = {'v': v, 'asOf': pdate, 'src': 'S&P 500 close (Cboe) / official S&P Dow Jones Indices per-share data', 'url': 'https://www.spglobal.com/spdji/en/indices/equity/sp-500/#data'}
 except Exception as e: errs.append('S&P official file: ' + str(e))
-try:
-    v, d = shiller(); items['cape'] = {'v': v, 'asOf': d, 'src': 'Robert Shiller, Yale (monthly series)', 'url': 'http://www.econ.yale.edu/~shiller/data.htm'}
-except Exception as e: errs.append('Shiller CAPE: ' + str(e))
-
 print(json.dumps({'ok': sorted(items), 'errors': errs}, indent=1))
 open('sp_file_preview.txt', 'w').write('RUN REPORT ' + datetime.datetime.now(datetime.timezone.utc).isoformat() + '\nreadings found: ' + ', '.join(sorted(items)) + '\n' + '\n'.join('ERROR: ' + e for e in errs) + '\n\n' + '\n'.join(PREV))
-if items:
-    json.dump({'generated': datetime.datetime.now(datetime.timezone.utc).isoformat(), 'items': items, 'errors': errs}, open('data.json', 'w'), indent=1)
+if items:   # keep earlier readings for anything not found this run
+    try: old = json.load(open('data.json')).get('items', {})
+    except Exception: old = {}
+    json.dump({'generated': datetime.datetime.now(datetime.timezone.utc).isoformat(), 'items': {**old, **items}, 'errors': errs}, open('data.json', 'w'), indent=1)
