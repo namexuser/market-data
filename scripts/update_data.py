@@ -8,7 +8,7 @@ UA = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.3
       'Accept': '*/*', 'Accept-Language': 'en-US,en;q=0.9'}
 SKEY = os.environ.get('SCRAPERAPI_KEY', '').strip()   # optional fallback for files that block GitHub's servers
 TODAY = datetime.date.today()
-errs, items = [], {}
+errs, items, PREV = [], {}, []
 
 def get(url, referer=None):
     h = dict(UA); 
@@ -34,7 +34,7 @@ def spx_close():
 def sp_official(price, pdate):
     import openpyxl
     raw = get_any('https://www.spglobal.com/spdji/en/documents/additional-material/sp-500-eps-est.xlsx', 'https://www.spglobal.com/spdji/en/indices/equity/sp-500/')
-    wb = openpyxl.load_workbook(io.BytesIO(raw), data_only=True); out, prev = {}, []
+    wb = openpyxl.load_workbook(io.BytesIO(raw), data_only=True); out, prev = {}, PREV
     isdate = lambda x: isinstance(x, (datetime.datetime, datetime.date))
     for ws in wb.worksheets:
         rows = list(ws.iter_rows(values_only=True)); prev.append(f'=== sheet: {ws.title} ({len(rows)} rows)')
@@ -62,7 +62,6 @@ def sp_official(price, pdate):
         if s: out['ps'] = round(price / s, 2)
         if d: out['dy'] = round(d / price * 100, 2)
         if out: break
-    open('sp_file_preview.txt', 'w').write('\n'.join(prev))
     return out
 
 def shiller():
@@ -89,5 +88,6 @@ try:
 except Exception as e: errs.append('Shiller CAPE: ' + str(e))
 
 print(json.dumps({'ok': sorted(items), 'errors': errs}, indent=1))
+open('sp_file_preview.txt', 'w').write('RUN REPORT ' + datetime.datetime.now(datetime.timezone.utc).isoformat() + '\nreadings found: ' + ', '.join(sorted(items)) + '\n' + '\n'.join('ERROR: ' + e for e in errs) + '\n\n' + '\n'.join(PREV))
 if items:
     json.dump({'generated': datetime.datetime.now(datetime.timezone.utc).isoformat(), 'items': items, 'errors': errs}, open('data.json', 'w'), indent=1)
