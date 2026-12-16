@@ -1,82 +1,15 @@
 {
- "generated": "2026-12-16T22:25:45.413809+00:00",
+ "generated": "2026-12-16T23:17:30.396573+00:00",
  "items": {
-  "pe": {
-   "v": 23.55,
-   "asOf": "2026-11-21",
-   "mean": 16.24,
-   "median": 15.08,
-   "min": 5.31,
-   "minW": "Dec 1917",
-   "max": 123.73,
-   "maxW": "May 2009",
-   "src": "multpl.com (latest archived copy, Internet Archive)"
-  },
   "cape": {
-   "v": 36.44,
-   "asOf": "2026-11-21",
-   "mean": 17.45,
-   "median": 16.14,
-   "min": 4.78,
-   "minW": "Dec 1920",
-   "max": 44.19,
-   "maxW": "Dec 1999",
-   "src": "multpl.com (latest archived copy, Internet Archive)"
-  },
-  "dy": {
-   "v": 1.17,
-   "asOf": "2026-11-21",
-   "mean": 4.2,
-   "median": 4.18,
-   "min": 1.06,
-   "minW": "Oct 2026",
-   "max": 13.84,
-   "maxW": "Jun 1932",
-   "src": "multpl.com (latest archived copy, Internet Archive)"
-  },
-  "pb": {
-   "v": 5.48,
-   "asOf": "2026-11-21",
-   "mean": 3.16,
-   "median": 2.91,
-   "min": 1.78,
-   "minW": "Mar 2009",
-   "max": 5.39,
-   "maxW": "Dec 2025",
-   "src": "multpl.com (latest archived copy, Internet Archive)"
-  },
-  "ps": {
-   "v": 3.41,
-   "asOf": "2026-11-21",
-   "mean": 1.81,
-   "median": 1.64,
-   "min": 0.8,
-   "minW": "Mar 2009",
-   "max": 3.35,
-   "maxW": "Dec 2025",
-   "src": "multpl.com (latest archived copy, Internet Archive)"
+   "v": 0.02,
+   "asOf": "2023-09-01",
+   "src": "Robert Shiller, Yale (monthly series)",
+   "url": "http://www.econ.yale.edu/~shiller/data.htm"
   }
  },
  "errors": [
-  "pe: S&P Dow Jones Indices data via GuruFocus: HTTP Error 403: Forbidden",
-  "pe: S&P Dow Jones Indices data via GuruFocus: HTTP Error 403: Forbidden",
-  "pe: multpl.com (live, via ScraperAPI): HTTP Error 500: Internal Server Error",
-  "pe: multpl.com: <urlopen error [Errno 111] Connection refused>",
-  "cape: S&P Dow Jones Indices data via GuruFocus: HTTP Error 403: Forbidden",
-  "cape: S&P Dow Jones Indices data via GuruFocus: HTTP Error 403: Forbidden",
-  "cape: multpl.com (live, via ScraperAPI): HTTP Error 500: Internal Server Error",
-  "cape: multpl.com: <urlopen error [Errno 111] Connection refused>",
-  "dy: S&P Dow Jones Indices data via GuruFocus: HTTP Error 403: Forbidden",
-  "dy: S&P Dow Jones Indices data via GuruFocus: HTTP Error 403: Forbidden",
-  "dy: multpl.com (live, via ScraperAPI): HTTP Error 500: Internal Server Error",
-  "dy: multpl.com: <urlopen error [Errno 111] Connection refused>",
-  "pb: S&P Dow Jones Indices data via GuruFocus: HTTP Error 403: Forbidden",
-  "pb: S&P Dow Jones Indices data via GuruFocus: HTTP Error 403: Forbidden",
-  "pb: multpl.com (live, via ScraperAPI): HTTP Error 500: Internal Server Error",
-  "pb: multpl.com: <urlopen error [Errno 111] Connection refused>",
-  "ps: S&P Dow Jones Indices data via GuruFocus: HTTP Error 403: Forbidden",
-  "ps: S&P Dow Jones Indices data via GuruFocus: HTTP Error 403: Forbidden",
-  "ps: multpl.com (live, via ScraperAPI): HTTP Error 500: Internal Server Error",
-  "ps: multpl.com: <urlopen error [Errno 111] Connection refused>"
+  "direct download failed (HTTP Error 403: Forbidden); retrying through ScraperAPI: https://www.spglobal.com/spdji/en/documents/additional-material/sp-500-eps-est.xlsx",
+  "S&P official file: HTTP Error 500: Internal Server Error"
  ]
 }
