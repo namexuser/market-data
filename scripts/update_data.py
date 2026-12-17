@@ -73,7 +73,11 @@ def shiller():
     raw = get_any('http://www.econ.yale.edu/~shiller/data/ie_data.xls')
     ws = xlrd.open_workbook(file_contents=raw).sheet_by_name('Data')
     hdr = next(i for i in range(0, 20) if any(str(c).strip().upper() == 'CAPE' for c in ws.row_values(i)))
-    names = [str(c).strip().upper() for c in ws.row_values(hdr)]; j, je, jd = names.index('CAPE'), names.index('E'), names.index('D')
+    names = [str(c).strip().upper() for c in ws.row_values(hdr)]; j = names.index('CAPE')
+    # the file keeps P, D, E (columns 1-3) in a different header row from CAPE, so look for them in any header row
+    pde = next((r for r in (ws.row_values(i) for i in range(0, 20)) if [str(c).strip().upper() for c in r[1:4]] == ['P', 'D', 'E']), None)
+    jd, je = 2, 3
+    if pde is None: errs.append('Shiller file: P/D/E header not found; assuming columns 3 and 4')
     def last(col):
         for i in range(ws.nrows - 1, hdr, -1):
             v, d = ws.cell_value(i, col), ws.cell_value(i, 0)
@@ -97,6 +101,23 @@ try:
         for k, v in sp_official(price, pdate).items():
             items[k] = {'v': v, 'asOf': pdate, 'src': 'S&P 500 close (Cboe) / official S&P Dow Jones Indices per-share data', 'url': 'https://www.spglobal.com/spdji/en/indices/equity/sp-500/#data'}
 except Exception as e: errs.append('S&P official file: ' + str(e))
+# ---- daily rates from your own API keys (kept as GitHub secrets, never written to data.json)
+FRED, AV = os.environ.get('FRED_API_KEY', '').strip(), os.environ.get('ALPHAVANTAGE_API_KEY', '').strip()
+if FRED:
+    for k, sid, src, lo, hi in (('vix', 'VIXCLS', 'Cboe VIX via FRED', 5, 100), ('t10', 'DGS10', 'U.S. Treasury 10-year yield via FRED', 0, 20), ('aaa', 'BAMLC0A1CAAAEY', 'ICE BofA AAA index yield via FRED', 1, 20)):
+        try:
+            j = json.loads(get('https://api.stlouisfed.org/fred/series/observations?series_id=' + sid + '&api_key=' + FRED + '&file_type=json&sort_order=desc&limit=10'))
+            o = next(x for x in j['observations'] if x['value'] not in ('.', '') and lo <= float(x['value']) <= hi)
+            items[k] = {'v': float(o['value']), 'asOf': o['date'], 'src': src, 'url': 'https://fred.stlouisfed.org/series/' + sid}
+        except Exception as e: errs.append(f'FRED {sid}: {e}')
+else: errs.append('FRED_API_KEY secret not set: skipping VIX, 10-year and AAA')
+if AV and 't10' not in items:
+    try:
+        o = json.loads(get('https://www.alphavantage.co/query?function=TREASURY_YIELD&interval=daily&maturity=10year&apikey=' + AV))['data']
+        o = next(x for x in o if x['value'] not in ('.', ''))
+        items['t10'] = {'v': float(o['value']), 'asOf': o['date'], 'src': 'U.S. Treasury 10-year yield via Alpha Vantage', 'url': 'https://www.alphavantage.co/documentation/#treasury-yield'}
+    except Exception as e: errs.append(f'Alpha Vantage 10-year: {e}')
+
 print(json.dumps({'ok': sorted(items), 'errors': errs}, indent=1))
 open('sp_file_preview.txt', 'w').write('RUN REPORT ' + datetime.datetime.now(datetime.timezone.utc).isoformat() + '\nreadings found: ' + ', '.join(sorted(items)) + '\n' + '\n'.join('ERROR: ' + e for e in errs) + '\n\n' + '\n'.join(PREV))
 if items:   # keep earlier readings for anything not found this run
