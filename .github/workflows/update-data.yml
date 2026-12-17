@@ -17,6 +17,8 @@ jobs:
       - run: python scripts/update_data.py
         env:
           SCRAPERAPI_KEY: ${{ secrets.SCRAPERAPI_KEY }}
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+          ALPHAVANTAGE_API_KEY: ${{ secrets.ALPHAVANTAGE_API_KEY }}
       - name: Save data.json if it changed
         run: |
           git config user.name "market-data-bot"
