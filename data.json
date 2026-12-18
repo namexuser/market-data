@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17T03:04:29.628060+00:00",
+ "generated": "2026-12-18T01:40:52.554823+00:00",
  "items": {
   "cape": {
    "v": 0.02,
@@ -20,20 +20,20 @@
    "url": "http://www.econ.yale.edu/~shiller/data.htm"
   },
   "vix": {
-   "v": 25.4,
-   "asOf": "2026-12-15",
+   "v": 23.77,
+   "asOf": "2026-12-16",
    "src": "Cboe VIX via FRED",
    "url": "https://fred.stlouisfed.org/series/VIXCLS"
   },
   "t10": {
-   "v": 4.84,
-   "asOf": "2026-12-15",
+   "v": 4.9,
+   "asOf": "2026-12-16",
    "src": "U.S. Treasury 10-year yield via FRED",
    "url": "https://fred.stlouisfed.org/series/DGS10"
   },
   "aaa": {
-   "v": 5.51,
-   "asOf": "2026-12-15",
+   "v": 5.56,
+   "asOf": "2026-12-16",
    "src": "ICE BofA AAA index yield via FRED",
    "url": "https://fred.stlouisfed.org/series/BAMLC0A1CAAAEY"
   }
