@@ -1,7 +1,7 @@
-RUN REPORT 2026-12-18T01:40:52.554629+00:00
+RUN REPORT 2026-12-19T01:30:58.730083+00:00
 readings found: aaa, cape, dy, pe, t10, vix
 ERROR: direct download failed (HTTP Error 403: Forbidden); retrying through ScraperAPI: https://www.spglobal.com/spdji/en/documents/additional-material/sp-500-eps-est.xlsx
-ERROR: ScraperAPI failed: HTTP Error 500: Internal Server Error
+ERROR: ScraperAPI failed: HTTP Error 404: Not Found
 ERROR: ScraperAPI premium failed: HTTP Error 500: Internal Server Error
 ERROR: S&P official file: all download routes failed
 
