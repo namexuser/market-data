@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T01:30:58.730276+00:00",
+ "generated": "2026-12-22T03:28:24.067238+00:00",
  "items": {
   "cape": {
    "v": 0.02,
@@ -8,39 +8,39 @@
    "url": "http://www.econ.yale.edu/~shiller/data.htm"
   },
   "pe": {
-   "v": 39.72,
-   "asOf": "2026-12-17",
+   "v": 40.56,
+   "asOf": "2026-12-21",
    "src": "S&P 500 close (Cboe) / as-reported earnings (S&P data via Shiller)",
    "url": "http://www.econ.yale.edu/~shiller/data.htm"
   },
   "dy": {
-   "v": 0.95,
-   "asOf": "2026-12-17",
+   "v": 0.93,
+   "asOf": "2026-12-21",
    "src": "Dividends (S&P data via Shiller) / S&P 500 close (Cboe)",
    "url": "http://www.econ.yale.edu/~shiller/data.htm"
   },
   "vix": {
-   "v": 20.38,
-   "asOf": "2026-12-17",
+   "v": 17.39,
+   "asOf": "2026-12-18",
    "src": "Cboe VIX via FRED",
    "url": "https://fred.stlouisfed.org/series/VIXCLS"
   },
   "t10": {
-   "v": 4.99,
-   "asOf": "2026-12-17",
+   "v": 4.98,
+   "asOf": "2026-12-18",
    "src": "U.S. Treasury 10-year yield via FRED",
    "url": "https://fred.stlouisfed.org/series/DGS10"
   },
   "aaa": {
-   "v": 5.63,
-   "asOf": "2026-12-17",
+   "v": 5.61,
+   "asOf": "2026-12-18",
    "src": "ICE BofA AAA index yield via FRED",
    "url": "https://fred.stlouisfed.org/series/BAMLC0A1CAAAEY"
   }
  },
  "errors": [
   "direct download failed (HTTP Error 403: Forbidden); retrying through ScraperAPI: https://www.spglobal.com/spdji/en/documents/additional-material/sp-500-eps-est.xlsx",
-  "ScraperAPI failed: HTTP Error 404: Not Found",
+  "ScraperAPI failed: HTTP Error 500: Internal Server Error",
   "ScraperAPI premium failed: HTTP Error 500: Internal Server Error",
   "S&P official file: all download routes failed"
  ]
