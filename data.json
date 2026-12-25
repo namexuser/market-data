@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T02:52:56.279596+00:00",
+ "generated": "2026-12-25T02:43:41.744093+00:00",
  "items": {
   "cape": {
    "v": 0.02,
@@ -8,20 +8,20 @@
    "url": "http://www.econ.yale.edu/~shiller/data.htm"
   },
   "pe": {
-   "v": 40.73,
-   "asOf": "2026-12-23",
+   "v": 41.02,
+   "asOf": "2026-12-24",
    "src": "S&P 500 close (Cboe) / as-reported earnings (S&P data via Shiller)",
    "url": "http://www.econ.yale.edu/~shiller/data.htm"
   },
   "dy": {
-   "v": 0.93,
-   "asOf": "2026-12-23",
+   "v": 0.92,
+   "asOf": "2026-12-24",
    "src": "Dividends (S&P data via Shiller) / S&P 500 close (Cboe)",
    "url": "http://www.econ.yale.edu/~shiller/data.htm"
   },
   "vix": {
-   "v": 17.35,
-   "asOf": "2026-12-22",
+   "v": 15.68,
+   "asOf": "2026-12-23",
    "src": "Cboe VIX via FRED",
    "url": "https://fred.stlouisfed.org/series/VIXCLS"
   },
@@ -33,7 +33,7 @@
   },
   "aaa": {
    "v": 5.65,
-   "asOf": "2026-12-22",
+   "asOf": "2026-12-23",
    "src": "ICE BofA AAA index yield via FRED",
    "url": "https://fred.stlouisfed.org/series/BAMLC0A1CAAAEY"
   }
