@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T02:56:20.808805+00:00",
+ "generated": "2027-01-01T03:02:00.642601+00:00",
  "items": {
   "cape": {
    "v": 0.02,
@@ -8,32 +8,32 @@
    "url": "http://www.econ.yale.edu/~shiller/data.htm"
   },
   "pe": {
-   "v": 40.47,
-   "asOf": "2026-12-30",
+   "v": 40.1,
+   "asOf": "2026-12-31",
    "src": "S&P 500 close (Cboe) / as-reported earnings (S&P data via Shiller)",
    "url": "http://www.econ.yale.edu/~shiller/data.htm"
   },
   "dy": {
-   "v": 0.94,
-   "asOf": "2026-12-30",
+   "v": 0.95,
+   "asOf": "2026-12-31",
    "src": "Dividends (S&P data via Shiller) / S&P 500 close (Cboe)",
    "url": "http://www.econ.yale.edu/~shiller/data.htm"
   },
   "vix": {
-   "v": 15.55,
-   "asOf": "2026-12-29",
+   "v": 16.82,
+   "asOf": "2026-12-30",
    "src": "Cboe VIX via FRED",
    "url": "https://fred.stlouisfed.org/series/VIXCLS"
   },
   "t10": {
-   "v": 5.07,
-   "asOf": "2026-12-29",
+   "v": 5.06,
+   "asOf": "2026-12-30",
    "src": "U.S. Treasury 10-year yield via FRED",
    "url": "https://fred.stlouisfed.org/series/DGS10"
   },
   "aaa": {
-   "v": 5.67,
-   "asOf": "2026-12-29",
+   "v": 5.68,
+   "asOf": "2026-12-30",
    "src": "ICE BofA AAA index yield via FRED",
    "url": "https://fred.stlouisfed.org/series/BAMLC0A1CAAAEY"
   }
